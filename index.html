@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jean Alet — e-Portfolio</title>
+  <meta name="description" content="Jean Alet — engineering student at ENSEEIHT and software engineering apprentice at AKAWAN. E-portfolio: projects, career, mobility, passions and civic engagement.">
+  <meta name="theme-color" content="#1E4D8C">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Jean Alet — e-Portfolio">
+  <meta property="og:description" content="Engineering student at ENSEEIHT · Software engineering apprentice at AKAWAN.">
+  <meta property="og:image" content="https://TON-COMPTE.github.io/portfolio/plan/assets/og-image.png">
+  <meta property="og:url" content="https://TON-COMPTE.github.io/portfolio/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&amp;family=Barlow+Condensed:wght@500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/eportfolio.css">
+</head>
+<body>
+  <!-- Filtres « croquis » : font trembler légèrement les traits des cadres, comme un dessin à main levée. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="sk-rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="sk-rough-big" x="-2%" y="-2%" width="104%" height="104%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
+  <a class="skip" href="#sheets">Skip to content</a>
+
+  <header class="top">
+    <div class="top-in">
+      <a class="brand" href="#welcome">
+        <span class="brand-name">Jean Alet<span class="caret" aria-hidden="true">_</span></span>
+        <span class="brand-sub">Apprentice engineer · N7 × AKAWAN</span>
+      </a>
+      <nav class="sheets-nav" aria-label="Portfolio sections">
+        <a href="#welcome" data-sheet="welcome"><b>1</b>Welcome</a>
+        <a href="#projects" data-sheet="projects"><b>2</b>Projects</a>
+        <a href="#career" data-sheet="career"><b>3</b>Career</a>
+        <a href="#mobility" data-sheet="mobility"><b>4</b>Mobility</a>
+        <a href="#passions" data-sheet="passions"><b>5</b>Passions</a>
+        <a href="#civic" data-sheet="civic"><b>6</b>Civic Engagement</a>
+        <a href="#bonus" data-sheet="bonus" class="nav-bonus"><b>7</b>Bonus</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="sheets" class="sheets" tabindex="-1">
+    <noscript>
+      <section class="sheet">
+        <h1>Jean Alet</h1>
+        <p>Engineering student at ENSEEIHT · Software engineering apprentice at AKAWAN.</p>
+        <p>This portfolio needs JavaScript to display its six sections. <a href="assets/docs/cv-en.pdf">Download my CV (PDF)</a> · <a href="https://www.linkedin.com/in/jean-alet/">LinkedIn</a></p>
+      </section>
+    </noscript>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-in">
+      <span>Jean Alet · Toulouse · <a href="https://www.linkedin.com/in/jean-alet/" target="_blank" rel="noopener">LinkedIn</a></span>
+      <button type="button" class="draft-btn" id="draftBtn" hidden aria-expanded="false" aria-controls="draftList"></button>
+      <a class="foot-plan" href="plan/index.html">Explore the interactive blueprint →</a>
+    </div>
+    <div id="draftList" class="draft-list" hidden></div>
+  </footer>
+
+  <script src="data/portfolio.js"></script>
+  <script src="js/eportfolio.bundle.js"></script>
+</body>
+</html>

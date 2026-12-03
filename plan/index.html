@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jean Alet — Portfolio</title>
+  <meta name="description" content="Jean Alet, apprenti ingénieur informatique (ENSEEIHT, AKAWAN). Projets web, données et vision par ordinateur, présentés sur un plan technique interactif.">
+  <meta name="theme-color" content="#1E4D8C">
+  <meta name="color-scheme" content="light dark">
+
+  <!-- Open Graph : aperçu quand le lien est partagé (LinkedIn, Discord, etc.). Remplace l'URL une fois le site déployé. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Jean Alet — Portfolio">
+  <meta property="og:description" content="Apprenti ingénieur informatique. Projets web, données et vision par ordinateur.">
+  <meta property="og:image" content="https://TON-COMPTE.github.io/portfolio/assets/og-image.png">
+  <meta property="og:url" content="https://TON-COMPTE.github.io/portfolio/">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&amp;family=Kalam:wght@400;700&amp;family=Barlow+Condensed:wght@500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/plan.css">
+  <link rel="stylesheet" href="css/panels.css">
+  <link rel="stylesheet" href="css/recruiter.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Jean Alet","jobTitle":"Apprenti ingénieur informatique","alumniOf":"IUT de Toulouse","affiliation":"ENSEEIHT (INP-N7)","worksFor":"AKAWAN","address":{"@type":"PostalAddress","addressLocality":"Toulouse","addressCountry":"FR"}}
+  </script>
+</head>
+<body>
+  <!-- Filtres « griffonné » : deux traits tremblés et décalés pour chaque cadre du plan. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="sk-a" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="sk-b" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="1" seed="19" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="G" yChannelSelector="R"/>
+    </filter>
+    <filter id="sk-c" x="-2%" y="-2%" width="104%" height="104%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="2" seed="11" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
+  <!-- Sortie de secours n°1 : premier élément atteint au clavier. -->
+  <a class="skip" href="#recruteur" data-i18n="skip">Aller à la version simple</a>
+
+  <!-- Sans JavaScript, le plan ne peut pas fonctionner : on donne l'essentiel en texte. -->
+  <noscript>
+    <div class="noscript">
+      <h1>Jean Alet</h1>
+      <p>Apprenti ingénieur informatique — ENSEEIHT (informatique, réseaux &amp; télécoms) et AKAWAN.</p>
+      <p><a href="../assets/docs/cv-en.pdf">Télécharger le CV (PDF)</a> · <a href="https://github.com/Jean-Alet">GitHub</a></p>
+    </div>
+  </noscript>
+
+  <div id="app" class="app" data-tool="select">
+    <main id="viewport" class="viewport" tabindex="0" aria-roledescription="plan" aria-describedby="shortcuts">
+      <div id="world" class="world"></div>
+      <div id="beatflash" class="beatflash" aria-hidden="true"></div>
+      <div id="crosshair" class="crosshair" aria-hidden="true"><i class="ch-x"></i><i class="ch-y"></i><span class="ch-label"></span></div>
+    </main>
+
+    <!-- Navigation façon table à dessin : cartouche compact en haut, barre d'outils fine en bas. -->
+    <header id="titleblock" class="tblock"></header>
+    <nav id="dock" class="dock"></nav>
+    <section id="help" class="help" hidden></section>
+    <section id="carnet" class="help carnet" hidden aria-label="Carnet de visite"></section>
+
+    <aside id="minimap" class="minimap"></aside>
+    <p id="shortcuts" class="sr-only"></p>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <div id="layersPanel" class="popover" hidden></div>
+  <dialog id="palette" class="palette"></dialog>
+  <dialog id="detail" class="detail"></dialog>
+
+  <!-- Vue recruteur : la même information, en document lisible et imprimable. -->
+  <section id="recruteur" class="recruiter" hidden></section>
+
+  <script src="data/profile.js"></script>
+  <script src="data/projects.js"></script>
+  <script src="data/i18n.js"></script>
+  <script src="js/main.bundle.js"></script>
+</body>
+</html>

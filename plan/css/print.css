@@ -1,0 +1,13 @@
+/* Impression : seule la vue recruteur sort, en noir et bleu sur blanc, comme un CV. */
+@page { margin: 14mm 14mm; }
+body { background: #fff !important; }
+.app, .skip, .popover, dialog, .toast, noscript { display: none !important; }
+.recruiter { display: block !important; position: static !important; overflow: visible !important; background: #fff !important; font-size: 11pt; }
+.rv-bar { display: none !important; }
+.rv { max-width: none; padding: 0; }
+.rv-head { padding-top: 0; }
+.rv-head h1 { font-size: 40pt; }
+.rv-sec { padding-top: 14pt; }
+.rv-proj { padding: 8pt 0; }
+.recruiter a { color: #14325C; text-decoration: none; }
+.rv-links a::after { content: " (" attr(href) ")"; font-size: 9pt; color: #4A5E80; }

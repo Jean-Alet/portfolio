@@ -1,0 +1,90 @@
+/*
+  VOICE   technique et joueur : un plan d'ingénieur qu'on a le droit de manipuler.
+  IDEA    une feuille de plan (blueprint) avec cartouche, cotes, nomenclature et outils de DAO.
+  PICTURE le plan lui-même : quadrillage, éléments tracés au trait, engrenages.
+  COLOUR  bleu de tirage #1E4D8C dominant, trait blanc bleuté, jaune #FFD447 en accent unique.
+  TYPE    Barlow Condensed (titres), IBM Plex Mono (technique), IBM Plex Sans (lecture), Architects Daughter (annotations).
+*/
+
+:root {
+  --blue: #1E4D8C;
+  --blue-d: #14325C;
+  --blue-dd: #0E284C;
+  --ink: #EAF2FF;          /* trait principal sur le bleu (contraste ≈ 8:1) */
+  --soft: #CFE0F7;
+  --mute: #A9C6EE;         /* texte secondaire (≈ 5:1 sur le bleu) */
+  --yellow: #FFD447;       /* accent unique (≈ 6:1 sur le bleu) */
+  --error: #FFAA99;
+  --cyan: #8BE4FF;
+  --paper: rgba(30, 77, 140, .92);
+  --line: rgba(234, 242, 255, .35);
+  --grid-major: rgba(234, 242, 255, .2);
+  --grid-minor: rgba(234, 242, 255, .075);
+  --bounce: cubic-bezier(.3, 1.5, .5, 1);
+  --ease: cubic-bezier(.6, 0, .2, 1);
+
+  --f-cond: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --f-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
+  --f-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --f-hand: 'Architects Daughter', 'Comic Sans MS', cursive;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--blue); color: var(--ink); font: 15px/1.5 var(--f-sans); -webkit-font-smoothing: antialiased; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: var(--ink); text-underline-offset: 3px; }
+a:hover { color: var(--yellow); }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+[hidden] { display: none !important; }
+img { max-width: 100%; display: block; }
+
+/* Utilitaires */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.mono { font-family: var(--f-mono); }
+.cond { font-family: var(--f-cond); font-weight: 700; text-transform: uppercase; line-height: .95; letter-spacing: .01em; }
+.hand { font-family: var(--f-hand); }
+.small { font-size: 13px; }
+.mute { color: var(--mute); }
+.soft { color: var(--soft); }
+.yellow { color: var(--yellow); }
+.caret { color: var(--yellow); animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Boutons */
+.btn-line {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 8px 14px;
+  border: 1.5px solid var(--ink); background: transparent; color: var(--ink);
+  font: 600 13px var(--f-mono); text-decoration: none; text-transform: uppercase; letter-spacing: .04em;
+}
+.btn-line:hover:not(:disabled) { border-color: var(--yellow); color: var(--yellow); }
+.btn-line:disabled { opacity: .4; cursor: default; }
+.btn-solid {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 12px 20px;
+  border: 0; background: var(--yellow); color: var(--blue-dd); font: 600 14px var(--f-mono); text-transform: uppercase; letter-spacing: .04em;
+}
+.btn-solid:hover { background: #FFE07A; }
+
+/* Lien d'évitement */
+.skip {
+  position: fixed; left: 12px; top: -60px; z-index: 9999; padding: 12px 16px;
+  background: var(--yellow); color: var(--blue-dd); font: 600 14px var(--f-mono); text-decoration: none; transition: top .2s;
+}
+.skip:focus { top: 12px; }
+
+.noscript, .load-error { max-width: 640px; margin: 60px auto; padding: 24px; font-size: 17px; }
+.load-error code { background: var(--blue-d); padding: 2px 6px; }
+
+/* Message bref (toast) */
+.toast {
+  position: fixed; left: 50%; bottom: 72px; z-index: 900; transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+  max-width: min(560px, 90vw); padding: 10px 16px; background: var(--blue-dd); border: 1.5px solid var(--yellow);
+  color: var(--ink); font: 500 13px var(--f-mono); transition: opacity .25s, transform .25s;
+}
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}
